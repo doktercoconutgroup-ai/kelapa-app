@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Perhitungan Kelapa Muda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIABLES - NUANSA HIJAU KELAPA MUDA ===== */
+        :root {
+            --kelapa-tua: #1b5e20;
+            --kelapa-matang: #2e7d32;
+            --kelapa-segar: #4caf50;
+            --kelapa-muda: #81c784;
+            --kelapa-sangat-muda: #a5d6a7;
+            --kelapa-pucuk: #c8e6c9;
+            --kelapa-background: #e8f5e9;
+            --kelapa-light: #f1f8e9;
+            --kelapa-kuning: #fdd835;
+            --success: #00c853;
+            --warning: #ff9800;
+            --error: #f44336;
+            --info: #2196f3;
+            --calc-kecil-2-1: #a5d6a7;
+            --calc-kecil-2-1-dark: #388e3c;
+            --calc-besar-1-1: #4caf50;
+            --calc-besar-1-1-dark: #1b5e20;
+            --calc-special: #c8e6c9;
+            --calc-special-dark: #2e7d32;
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-xxl: 48px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 2px 4px rgba(27, 94, 32, 0.1);
+            --shadow-md: 0 4px 12px rgba(27, 94, 32, 0.15);
+            --shadow-lg: 0 8px 24px rgba(27, 94, 32, 0.2);
+            --shadow-xl: 0 12px 32px rgba(27, 94, 32, 0.25);
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --font-primary: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            --font-heading: 'Montserrat', var(--font-primary);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background: linear-gradient(135deg, var(--kelapa-light) 0%, var(--kelapa-background) 100%);
+            color: #1a1a1a;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: var(--space-md);
+            color: var(--kelapa-tua);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, var(--kelapa-tua), var(--kelapa-segar));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--space-lg);
+        }
+
+        h2 {
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: var(--space-sm);
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--kelapa-segar), var(--kelapa-kuning));
+            border-radius: var(--radius-full);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        /* ===== HEADER ===== */
+        .app-header {
+            background: linear-gradient(135deg, var(--kelapa-tua) 0%, var(--kelapa-matang) 100%);
+            color: white;
+            padding: var(--space-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--kelapa-kuning), #ffb300);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .logo-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: var(--space-xs);
+            background: linear-gradient(45deg, white, #ffecb3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--kelapa-muda), var(--kelapa-sangat-muda));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--kelapa-tua);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, var(--kelapa-kuning), #ffb300);
+            color: var(--kelapa-tua);
+            border: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== LOGIN PAGE ===== */
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--kelapa-background) 0%, var(--kelapa-light) 100%);
+        }
+
+        .login-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: var(--space-xxl);
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow-xl);
+            border-top: 4px solid var(--kelapa-segar);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .login-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-lg);
+            background: linear-gradient(135deg, var(--kelapa-matang), var(--kelapa-segar));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .login-icon i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: var(--space-lg);
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+            color: var(--kelapa-tua);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--kelapa-pucuk);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+            background: var(--kelapa-background);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--kelapa-segar);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+            background: white;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--kelapa-matang), var(--kelapa-segar));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, var(--kelapa-segar), var(--kelapa-matang));
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            border: 1px solid var(--kelapa-background);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--kelapa-segar), var(--kelapa-muda));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-md);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-icon-1 {
+            background: linear-gradient(135deg, var(--kelapa-matang), var(--kelapa-segar));
+        }
+
+        .card-icon-2 {
+            background: linear-gradient(135deg, var(--kelapa-muda), var(--kelapa-sangat-muda));
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--kelapa-tua);
+            text-align: center;
+            margin: var(--space-md) 0;
+        }
+
+        .stat-label {
+            text-align: center;
+            color: var(--kelapa-matang);
+            font-size: 0.95rem;
+        }
+
+        /* ===== CALCULATION FORM ===== */
+        .calc-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-md);
+            margin: var(--space-xl) 0;
+            border: 1px solid var(--kelapa-background);
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+
+        .input-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--kelapa-tua);
+        }
+
+        .input-group select, .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--kelapa-pucuk);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            background: var(--kelapa-background);
+        }
+
+        .quick-add-section {
+            margin: var(--space-xl) 0;
+        }
+
+        .quick-add-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--space-sm);
+            margin-top: var(--space-md);
+        }
+
+        .quick-btn {
+            background: linear-gradient(135deg, var(--kelapa-background), var(--kelapa-pucuk));
+            border: 2px solid var(--kelapa-muda);
+            color: var(--kelapa-tua);
+            padding: 12px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+        }
+
+        .quick-btn:hover {
+            background: linear-gradient(135deg, var(--kelapa-muda), var(--kelapa-segar));
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+            padding-top: var(--space-lg);
+            border-top: 2px solid var(--kelapa-background);
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--kelapa-matang), var(--kelapa-segar));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--kelapa-segar), var(--kelapa-matang));
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--kelapa-kuning), #ffb300);
+            color: var(--kelapa-tua);
+        }
+
+        .btn-accent:hover {
+            background: linear-gradient(135deg, #ffb300, var(--kelapa-kuning));
+            transform: translateY(-3px);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #00c853, #00e676);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #00e676, #00c853);
+            transform: translateY(-3px);
+        }
+
+        /* ===== DATA TABLE ===== */
+        .data-section {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-md);
+            margin: var(--space-xl) 0;
+            overflow-x: auto;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: var(--space-md) 0;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--kelapa-background);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        .data-table thead {
+            background: linear-gradient(135deg, var(--kelapa-matang), var(--kelapa-segar));
+        }
+
+        .data-table th {
+            padding: var(--space-md);
+            text-align: left;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .data-table td {
+            padding: var(--space-md);
+            border-bottom: 1px solid var(--kelapa-background);
+            vertical-align: middle;
+        }
+
+        .data-table tr:hover {
+            background-color: var(--kelapa-light);
+        }
+
+        /* ===== WARNA PERHITUNGAN ===== */
+        .calculation-display {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-align: center;
+            min-width: 140px;
+            transition: all var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculation-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+        }
+
+        /* Kelapa Kecil (2:1) */
+        .calc-type-kecil {
+            background: linear-gradient(135deg, var(--calc-kecil-2-1), rgba(165, 214, 167, 0.8));
+            color: var(--calc-kecil-2-1-dark);
+            border: 1px solid rgba(165, 214, 167, 0.3);
+        }
+
+        .calc-type-kecil::before {
+            background: linear-gradient(to bottom, #388e3c, #66bb6a);
+        }
+
+        .calc-type-kecil:hover {
+            background: linear-gradient(135deg, rgba(165, 214, 167, 0.9), var(--calc-kecil-2-1));
+            transform: translateY(-2px);
+        }
+
+        /* Kelapa Besar (1:1) */
+        .calc-type-besar {
+            background: linear-gradient(135deg, var(--calc-besar-1-1), rgba(76, 175, 80, 0.8));
+            color: white;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .calc-type-besar::before {
+            background: linear-gradient(to bottom, var(--kelapa-tua), var(--kelapa-matang));
+        }
+
+        .calc-type-besar:hover {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.9), var(--calc-besar-1-1));
+            transform: translateY(-2px);
+        }
+
+        /* Badges */
+        .outlet-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .outlet-1 {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #1565c0;
+            border: 1px solid #90caf9;
+        }
+
+        .outlet-2 {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            color: #7b1fa2;
+            border: 1px solid #ce93d8;
+        }
+
+        /* ===== FOOTER ===== */
+        .app-footer {
+            background: linear-gradient(135deg, var(--kelapa-tua), var(--kelapa-matang));
+            color: white;
+            padding: var(--space-xl) 0;
+            margin-top: var(--space-xxl);
+            text-align: center;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: var(--space-md);
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            .quick-add-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .quick-add-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <h2>Aplikasi Perhitungan Kelapa Muda</h2>
+                <p>Login untuk memulai perhitungan</p>
+            </div>
+            <div class="form-group">
+                <label for="username" class="form-label">
+                    <i class="fas fa-user"></i> Username
+                </label>
+                <input type="text" id="username" class="form-input" placeholder="Masukkan username">
+            </div>
+            <div class="form-group">
+                <label for="password" class="form-label">
+                    <i class="fas fa-lock"></i> Password
+                </label>
+                <input type="password" id="password" class="form-input" placeholder="Masukkan password">
+            </div>
+            <button id="loginBtn" class="login-btn">Login <i class="fas fa-sign-in-alt"></i></button>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="appContent" class="app-content" style="display: none;">
+        <header class="app-header">
+            <div class="container header-content">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Kelapa Muda Calculator</h1>
+                        <p>Sistem Perhitungan Truk ke Gudang</p>
+                    </div>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <span id="loggedInUser">AD</span>
+                    </div>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- Dashboard -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-truck"></i> Total Kelapa Hari Ini</h3>
+                        <div class="card-icon card-icon-1">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalToday">0</div>
+                    <div class="stat-label">Jumlah kelapa yang masuk hari ini</div>
+                </div>
+                <div class="stat-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-store"></i> Total Outlet 1</h3>
+                        <div class="card-icon card-icon-2">
+                            <i class="fas fa-store"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalOutlet1">0</div>
+                    <div class="stat-label">Kelapa dialokasikan ke Outlet 1</div>
+                </div>
+                <div class="stat-card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-store"></i> Total Outlet 2</h3>
+                        <div class="card-icon card-icon-1">
+                            <i class="fas fa-store"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value" id="totalOutlet2">0</div>
+                    <div class="stat-label">Kelapa dialokasikan ke Outlet 2</div>
+                </div>
+            </div>
+
+            <!-- Calculation Form -->
+            <section class="calc-section">
+                <h2><i class="fas fa-calculator"></i> Perhitungan Kelapa</h2>
+                <div class="calc-grid">
+                    <div class="input-group">
+                        <label for="outletSelect"><i class="fas fa-store"></i> Pilih Outlet</label>
+                        <select id="outletSelect" class="form-input">
+                            <option value="1">Outlet 1</option>
+                            <option value="2">Outlet 2</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="kelapaSize"><i class="fas fa-balance-scale"></i> Ukuran Kelapa</label>
+                        <select id="kelapaSize" class="form-input">
+                            <option value="besar">Besar (1:1)</option>
+                            <option value="kecil">Kecil (2:1)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="quantity"><i class="fas fa-sort-numeric-up"></i> Jumlah Kelapa (buah)</label>
+                        <input type="number" id="quantity" class="form-input" min="1" value="2" step="1">
+                    </div>
+                </div>
+
+                <div class="quick-add-section">
+                    <h3><i class="fas fa-bolt"></i> Tambah Cepat</h3>
+                    <div class="quick-add-grid">
+                        <button class="quick-btn" data-add="2">+ 2 Buah</button>
+                        <button class="quick-btn" data-add="5">+ 5 Buah</button>
+                        <button class="quick-btn" data-add="10">+ 10 Buah</button>
+                        <button class="quick-btn" data-add="15">+ 15 Buah</button>
+                        <button class="quick-btn" data-add="20">+ 20 Buah</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="addCalculationBtn" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Tambah Perhitungan
+                    </button>
+                    <button id="resetBtn" class="btn btn-accent">
+                        <i class="fas fa-redo"></i> Reset Input
+                    </button>
+                    <button id="exportBtn" class="btn btn-success">
+                        <i class="fas fa-file-export"></i> Export ke Excel
+                    </button>
+                </div>
+            </section>
+
+            <!-- Data Table -->
+            <section class="data-section">
+                <h2><i class="fas fa-list-alt"></i> Data Perhitungan</h2>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Outlet</th>
+                                <th>Ukuran Kelapa</th>
+                                <th>Jumlah Asli</th>
+                                <th>Perhitungan (2:1)</th>
+                                <th>Jumlah Akhir</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calculationTable">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <div class="container">
+                <p>Aplikasi Perhitungan Kelapa Muda &copy; 2036 - doktercoconutgroup</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- JavaScript (tetap sama) -->
+    <script>
+        // Data aplikasi
+        let calculations = [];
+        let currentId = 1;
+        let isLoggedIn = false;
+
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const appContent = document.getElementById('appContent');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const addCalculationBtn = document.getElementById('addCalculationBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const exportBtn = document.getElementById('exportBtn');
+        const outletSelect = document.getElementById('outletSelect');
+        const kelapaSize = document.getElementById('kelapaSize');
+        const quantityInput = document.getElementById('quantity');
+        const quickAddButtons = document.querySelectorAll('.quick-btn');
+        const calculationTable = document.getElementById('calculationTable');
+        const totalTodayEl = document.getElementById('totalToday');
+        const totalOutlet1El = document.getElementById('totalOutlet1');
+        const totalOutlet2El = document.getElementById('totalOutlet2');
+
+        // Login Function
+        loginBtn.addEventListener('click', function() {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (username && password) {
+                isLoggedIn = true;
+                document.getElementById('loggedInUser').textContent = username.charAt(0).toUpperCase() + username.charAt(1).toUpperCase();
+                
+                loginPage.style.display = 'none';
+                appContent.style.display = 'block';
+                
+                loadFromLocalStorage();
+                updateDashboard();
+            } else {
+                alert('Silakan masukkan username dan password!');
+            }
+        });
+
+        // Logout Function
+        logoutBtn.addEventListener('click', function() {
+            isLoggedIn = false;
+            loginPage.style.display = 'flex';
+            appContent.style.display = 'none';
+            usernameInput.value = '';
+            passwordInput.value = '';
+        });
+
+        // Quick add buttons
+        quickAddButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const addAmount = parseInt(this.getAttribute('data-add'));
+                const currentValue = parseInt(quantityInput.value) || 0;
+                quantityInput.value = currentValue + addAmount;
+            });
+        });
+
+        // Add calculation
+        addCalculationBtn.addEventListener('click', function() {
+            const outlet = outletSelect.value;
+            const size = kelapaSize.value;
+            const quantity = parseInt(quantityInput.value);
+            
+            if (!quantity || quantity <= 0) {
+                alert('Masukkan jumlah kelapa yang valid!');
+                return;
+            }
+            
+            // Hitung berdasarkan ukuran kelapa
+            let calculatedQuantity, calculationNote, calculationClass;
+            
+            if (size === 'kecil') {
+                calculatedQuantity = Math.ceil(quantity / 2);
+                calculationNote = `2:1 (${quantity} kecil = ${calculatedQuantity} besar)`;
+                calculationClass = 'calc-type-kecil';
+            } else {
+                calculatedQuantity = quantity;
+                calculationNote = "1:1";
+                calculationClass = 'calc-type-besar';
+            }
+            
+            // Tambah data perhitungan
+            const calculation = {
+                id: currentId++,
+                date: new Date().toLocaleDateString('id-ID'),
+                outlet: outlet,
+                size: size === 'kecil' ? 'Kecil' : 'Besar',
+                originalQuantity: quantity,
+                calculationNote: calculationNote,
+                calculationClass: calculationClass,
+                finalQuantity: calculatedQuantity
+            };
+            
+            calculations.push(calculation);
+            
+            // Update tampilan
+            updateCalculationTable();
+            updateDashboard();
+            saveToLocalStorage();
+            
+            // Reset input
+            quantityInput.value = 2;
+            
+            alert(`Perhitungan berhasil ditambahkan!\nOutlet: ${outlet}\nJumlah Akhir: ${calculatedQuantity} buah`);
+        });
+
+        // Reset input
+        resetBtn.addEventListener('click', function() {
+            outletSelect.value = '1';
+            kelapaSize.value = 'besar';
+            quantityInput.value = 2;
+        });
+
+        // Export to Excel
+        exportBtn.addEventListener('click', function() {
+            if (calculations.length === 0) {
+                alert('Tidak ada data untuk diexport!');
+                return;
+            }
+            
+            let csvContent = "No,Tanggal,Outlet,Ukuran Kelapa,Jumlah Asli,Perhitungan,Jumlah Akhir\n";
+            
+            calculations.forEach(calc => {
+                csvContent += `${calc.id},${calc.date},Outlet ${calc.outlet},${calc.size},${calc.originalQuantity},${calc.calculationNote},${calc.finalQuantity}\n`;
+            });
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.setAttribute('href', url);
+            link.setAttribute('download', `perhitungan_kelapa_${new Date().toISOString().slice(0,10)}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            alert(`Data berhasil diexport! File CSV telah diunduh.`);
+        });
+
+        // Update calculation table
+        function updateCalculationTable() {
+            calculationTable.innerHTML = '';
+            
+            calculations.forEach(calc => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${calc.id}</td>
+                    <td>${calc.date}</td>
+                    <td><span class="outlet-badge outlet-${calc.outlet}">Outlet ${calc.outlet}</span></td>
+                    <td>${calc.size}</td>
+                    <td>${calc.originalQuantity} buah</td>
+                    <td>
+                        <span class="calculation-display ${calc.calculationClass}">
+                            ${calc.calculationNote}
+                        </span>
+                    </td>
+                    <td><strong>${calc.finalQuantity} buah</strong></td>
+                    <td>
+                        <button onclick="deleteCalculation(${calc.id})" class="quick-btn" style="background-color:#fee;border-color:#e74c3c;color:#e74c3c;padding:5px 10px;font-size:12px;">
+                            <i class="fas fa-trash"></i> Hapus
+                        </button>
+                    </td>
+                `;
+                
+                calculationTable.appendChild(row);
+            });
+        }
+
+        // Delete calculation
+        window.deleteCalculation = function(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
+                calculations = calculations.filter(calc => calc.id !== id);
+                updateCalculationTable();
+                updateDashboard();
+                saveToLocalStorage();
+            }
+        };
+
+        // Update dashboard
+        function updateDashboard() {
+            const today = new Date().toLocaleDateString('id-ID');
+            const todayCalculations = calculations.filter(calc => calc.date === today);
+            const totalToday = todayCalculations.reduce((sum, calc) => sum + calc.finalQuantity, 0);
+            totalTodayEl.textContent = totalToday;
+            
+            const outlet1Calculations = calculations.filter(calc => calc.outlet === '1');
+            const outlet2Calculations = calculations.filter(calc => calc.outlet === '2');
+            
+            const totalOutlet1 = outlet1Calculations.reduce((sum, calc) => sum + calc.finalQuantity, 0);
+            const totalOutlet2 = outlet2Calculations.reduce((sum, calc) => sum + calc.finalQuantity, 0);
+            
+            totalOutlet1El.textContent = totalOutlet1;
+            totalOutlet2El.textContent = totalOutlet2;
+        }
+
+        // LocalStorage functions
+        function saveToLocalStorage() {
+            const data = {
+                calculations: calculations,
+                currentId: currentId
+            };
+            localStorage.setItem('kelapaAppData', JSON.stringify(data));
+        }
+
+        function loadFromLocalStorage() {
+            const savedData = localStorage.getItem('kelapaAppData');
+            if (savedData) {
+                const data = JSON.parse(savedData);
+                calculations = data.calculations || [];
+                currentId = data.currentId || 1;
+                updateCalculationTable();
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUsername = localStorage.getItem('kelapaAppUsername');
+            if (savedUsername) {
+                usernameInput.value = savedUsername;
+                passwordInput.value = 'demo';
+                loginBtn.click();
+            }
+            
+            loginBtn.addEventListener('click', function() {
+                if (usernameInput.value.trim()) {
+                    localStorage.setItem('kelapaAppUsername', usernameInput.value.trim());
+                }
+            });
+        });
+    </script>
+</body>
+</html>
